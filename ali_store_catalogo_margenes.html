@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Store - Catálogo con Márgenes</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel-2: #1f2430;
+      --text: #f2f5f7;
+      --muted: #aab4c0;
+      --accent: #f4c542;
+      --line: #2b3240;
+      --success: #41c97b;
+      --danger: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: linear-gradient(180deg, #0f1115 0%, #121621 100%);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .top {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: rgba(23,26,33,.95);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+    h1 { margin: 0 0 8px 0; font-size: 2rem; }
+    .sub { color: var(--muted); line-height: 1.5; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, select, button {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 0.95rem;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #111; border-color: #d8ac24; }
+    .btn-secondary { background: #232938; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: #10151f;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .stat .k { color: var(--muted); font-size: .85rem; }
+    .stat .v { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+    .toolbar {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .product {
+      overflow: hidden;
+      padding: 0;
+    }
+    .image-box {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #0e131b;
+      border-bottom: 1px solid var(--line);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .no-image {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .body { padding: 14px; }
+    .title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      min-height: 2.6em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 10px;
+      min-height: 2.8em;
+    }
+    .price-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mini {
+      background: #10151f;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .mini .k {
+      color: var(--muted);
+      font-size: .75rem;
+      margin-bottom: 4px;
+    }
+    .mini .v {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .gain-positive { color: var(--success); }
+    .gain-negative { color: var(--danger); }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: .74rem;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: #10151f;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .hint {
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+    .sticky-actions {
+      position: sticky;
+      bottom: 0;
+      background: rgba(15,17,21,.9);
+      backdrop-filter: blur(10px);
+      padding: 12px 0 4px;
+      margin-top: 18px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .top, .controls, .toolbar, .stats, .actions { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .top, .controls, .toolbar, .stats, .actions { grid-template-columns: 1fr; }
+      .wrap { padding: 14px; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="card">
+        <h1>Catálogo Ali Store</h1>
+        <div class="sub">
+          Página para ver el catálogo, calcular precios de venta y editar márgenes fácilmente.
+          Los datos base salieron del chat de precios y de tu archivo de enlaces de imágenes. Puedes cambiar el margen global, aplicar descuentos o poner un margen específico por producto. Los cambios se guardan en este navegador.
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">Productos</div><div class="v" id="statProducts">0</div></div>
+          <div class="stat"><div class="k">Costo promedio</div><div class="v" id="statAvgCost">$0</div></div>
+          <div class="stat"><div class="k">Venta promedio</div><div class="v" id="statAvgSale">$0</div></div>
+          <div class="stat"><div class="k">Ganancia promedio</div><div class="v" id="statAvgGain">$0</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="controls">
+          <div>
+            <label for="globalMargin">Margen global (%)</label>
+            <input id="globalMargin" type="number" step="1" value="35" />
+          </div>
+          <div>
+            <label for="roundTo">Redondear a</label>
+            <select id="roundTo">
+              <option value="0">Sin redondeo</option>
+              <option value="5000" selected>5.000</option>
+              <option value="10000">10.000</option>
+            </select>
+          </div>
+          <div>
+            <label for="globalExtra">Extra fijo (COP)</label>
+            <input id="globalExtra" type="number" step="1000" value="0" />
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <button class="btn-primary" id="applyGlobal">Aplicar a todo</button>
+          </div>
+        </div>
+        <div class="hint">
+          Fórmula: <strong>precio de venta = costo + (costo × margen%) + extra fijo</strong>, y luego redondeo.
+          En cada tarjeta puedes poner un margen propio para ese producto, sin afectar los demás.
+        </div>
+        <div class="wa-config">
+          <div>
+            <label for="whatsNumber">Número de WhatsApp destino (opcional)</label>
+            <input id="whatsNumber" type="text" placeholder="573001112233" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" placeholder="Buscar por nombre o referencia..." />
+      <select id="genderFilter">
+        <option value="">Género: todos</option>
+        <option value="Hombre">Hombre</option>
+        <option value="Dama">Dama</option>
+      </select>
+      <select id="imageFilter">
+        <option value="">Imágenes: todas</option>
+        <option value="with">Con imagen</option>
+        <option value="without">Sin imagen</option>
+      </select>
+      <select id="sortBy">
+        <option value="name">Ordenar: nombre</option>
+        <option value="costAsc">Costo menor</option>
+        <option value="costDesc">Costo mayor</option>
+        <option value="saleAsc">Venta menor</option>
+        <option value="saleDesc">Venta mayor</option>
+      </select>
+      <button class="btn-secondary" id="exportCsv">Exportar CSV</button>
+      <button class="btn-secondary" id="resetAll">Reiniciar cambios</button>
+    </div>
+
+    <div class="grid" id="catalogGrid"></div>
+
+    <div class="sticky-actions">
+      <div class="actions">
+        <button class="btn-secondary" id="showOnlyOverrides">Ver solo productos con margen propio</button>
+        <button class="btn-secondary" id="showAll">Ver todo</button>
+        <button class="btn-secondary" id="collapseNotes">Quitar ayudas</button>
+        <button class="btn-primary" id="downloadJson">Descargar configuración</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const baseProducts = [{"name": "AD JELLYFISH", "cost": 85000, "refs": ["0756-1", "0756-50"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0084.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0084_bu6ec3", "description": "*AD JELLYFISH*🐦‍🔥🐦‍🔥🐦‍🔥 \nHombre 👨 0756-1\nDama 👧 0756-50\n*$85.000*💸💸"}, {"name": "AD JELLYFISH", "cost": 85000, "refs": ["0756-2", "0756-51"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0083.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0083_vtj9jr", "description": "*AD JELLYFISH*🐦‍🔥🐦‍🔥🐦‍🔥 \nHombre 👨 0756-2\nDama 👧 0756-51 \n*$85.000*💸💸"}, {"name": "AD JELLYFISH", "cost": 85000, "refs": ["0756-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0082.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0082_tknh80", "description": "*AD JELLYFISH*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 0756-4\n*$85.000*💸💸"}, {"name": "ADIDAS BOSTON 13", "cost": 80000, "refs": ["0767-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0096.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0096_eingqi", "description": "*ADIDAS BOSTON 13*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 0767-1\n*$80.000*💸💸"}, {"name": "ADIDAS BOSTON 13", "cost": 80000, "refs": ["0767-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0095.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0095_njaupn", "description": "*ADIDAS BOSTON 13*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 0767-50\n*$80.000*💸💸"}, {"name": "ADIDAS BV2", "cost": 80000, "refs": ["0765-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0130.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0130_fgvspt", "description": "*ADIDAS BV2*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻0765-2\n$80.000💸💸"}, {"name": "ADIDAS BV2", "cost": 80000, "refs": ["0765-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0131.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0131_shc99n", "description": "*ADIDAS BV2*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻0765-3\n$80.000💸💸"}, {"name": "ADIDAS BV2", "cost": 80000, "refs": ["0765-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2624.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2624_mpducc", "description": "*ADIDAS BV2*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻0765-4\n$80.000💸💸"}, {"name": "ADIDAS CAMPUS", "cost": 75000, "refs": ["0619-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0085.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0085_ipc935", "description": "*ADIDAS CAMPUS*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻0619-2\n$75.000💸💸"}, {"name": "ADIDAS COUNTRY", "cost": 65000, "refs": ["0402-8"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0079.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0079_gvacvm", "description": "*ADIDAS COUNTRY*🐦‍🔥🐦‍🔥\nHombre 👨 0402-8\n$65.000"}, {"name": "ADIDAS DURAMO", "cost": 80000, "refs": ["0772-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0124.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0124_crbtnz", "description": "*ADIDAS DURAMO*🐦‍🔥🐦‍🔥🐦‍🔥\nDAMA👧🏻0772-50\n$80.000💸💸"}, {"name": "ADIDAS DURAMO", "cost": 80000, "refs": ["0772-51"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0129.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0129_q9ucpl", "description": "*ADIDAS DURAMO*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻0772-51\n$80.000💸💸"}, {"name": "ADIDAS EQ21", "cost": 60000, "refs": ["0732-1", "0732-50"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0105.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0105_lmbsof", "description": "*ADIDAS EQ21*🐦‍🔥🐦‍🔥🐦‍🔥🚨*RECARGA*🚨\nHombre 👨 0732-1\nDama 👧 0732-50\n*$60.000*💸💸"}, {"name": "ADIDAS HARDEN VOL 8", "cost": 110000, "refs": ["0742-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0080.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0080_xxakrs", "description": "*ADIDAS HARDEN VOL 8*🐦‍🔥🐦‍🔥\nHombre 👨 0742-5\n*$110.000*"}, {"name": "ADIDAS NASTASE", "cost": 85000, "refs": ["0415-1"], "genders": ["Hombre"], "image_hint": "<Multimedia omitido>", "image": "", "description": "*ADIDAS NASTASE*🐦‍🔥🐦‍🔥\nHombre 👨 0415-1\n*$85.000*"}, {"name": "ADIDAS NASTASE", "cost": 85000, "refs": ["0415-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0078.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0078_et7czo", "description": "*ADIDAS NASTASE*🐦‍🔥🐦‍🔥\nHombre 👨 0415-2\n*$85.000*"}, {"name": "ADIDAS NASTASE", "cost": 85000, "refs": ["0415-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0081.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0081_o7knwp", "description": "*ADIDAS NASTASE*🐦‍🔥🐦‍🔥\nHombre 👨 0415-4\n*$85.000*"}, {"name": "ADIDAS SAMBA OG", "cost": 65000, "refs": ["0733-101"], "genders": [], "image_hint": "‎IMG-20260320-WA0086.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0086_ngzdgg", "description": "*ADIDAS SAMBA OG*🐦‍🔥🐦‍🔥🐦‍🔥\n👨👧 0733-101 \n$65.000💸💸"}, {"name": "ADIDAS SAMBA OGRECARGA", "cost": 65000, "refs": ["0733-100"], "genders": [], "image_hint": "‎IMG-20260319-WA2633.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2633_tthyyh", "description": "*ADIDAS SAMBA OG*🐦‍🔥🐦‍🔥🐦‍🔥🚨*RECARGA*🚨\n👨👧0733-100\n$65.000💸💸"}, {"name": "ADIDAS STAN SMITH", "cost": 45000, "refs": ["0435-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0063.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0063_wckjfk", "description": "ADIDAS STAN SMITH* 🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO 👦🏻0435-3\n$45.000💸💸"}, {"name": "ADIDAS SUPERSTAR", "cost": 67000, "refs": ["0601-1", "0601-50"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0047.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0047_gzpllf", "description": "*ADIDAS SUPERSTAR*🐦‍🔥🐦‍🔥\nHombre 👨 0601-1\nDama 👧 0601-50\n*$67.000*💸💸"}, {"name": "ADIDAS SUPERSTAR", "cost": 65000, "refs": ["0601-51"], "genders": ["Dama"], "image_hint": "‎IMG-20260319-WA2626.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2626_nqoxeq", "description": "*ADIDAS SUPERSTAR*🐦‍🔥🐦‍🔥🐦‍🔥\nDAMA👧🏻 0601-51\n$65.000💸💸"}, {"name": "ADIDAS SUPERSTAR", "cost": 65000, "refs": ["0601-51", "0601-2"], "genders": ["Dama", "Hombre"], "image_hint": "‎IMG-20260319-WA2626.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2626_nqoxeq", "description": "*ADIDAS SUPERSTAR*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*RECARGA*🚨\nDAMA👧🏻 0601-51\nCABALLERO👦🏻0601-2\n$80.000💸💸"}, {"name": "ADIDAS ULTRABOOST", "cost": 85000, "refs": ["0718-52"], "genders": ["Dama"], "image_hint": "‎IMG-20260319-WA2611.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2611_jnuqbt", "description": "*ADIDAS ULTRABOOST*🐦‍🔥🐦‍🔥\nDama 👧 0718-52\n*$85.000*"}, {"name": "ADIDAS ULTRABOOST", "cost": 85000, "refs": ["0725-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260319-WA2617.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2617_dj41a5", "description": "*ADIDAS ULTRABOOST*🐦‍🔥🐦‍🔥\nDama 👧 0725-50\n*$85.000*"}, {"name": "ADIDAS ULTRALIGHT", "cost": 70000, "refs": ["0682-2", "0682-52"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260318-WA0177.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0177_yqisvs", "description": "*ADIDAS ULTRALIGHT*🐦‍🔥🐦‍🔥\nHombre 👨 0682-2\nDama 👧 0682-52\n*$70.000*💸💸"}, {"name": "ADIDAS ULTRALIGHT", "cost": 70000, "refs": ["0682-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0067.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0067_p398vy", "description": "*ADIDAS ULTRALIGHT*🐦‍🔥🐦‍🔥\nHombre 👨 0682-5\n*$70.000*💸💸"}, {"name": "ADIDAS ULTRALIGHTRECARGA", "cost": 70000, "refs": ["0682-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0102.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0102_wocnkb", "description": "*ADIDAS ULTRALIGHT*🐦‍🔥🐦‍🔥\nHombre 👨 0682-3\n*$70.000*💸💸"}, {"name": "ADIDAS ZX500", "cost": 75000, "refs": ["0609-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0037.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0037_b9uwx0", "description": "*ADIDAS ZX500*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻0609-2\n$75.000💸💸💸"}, {"name": "ADISTAR", "cost": 75000, "refs": ["0757-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0027.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0027_scscjg", "description": "*ADISTAR*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 0757-50 \n*$75.000*💸💸"}, {"name": "ALEXANDER MCQUEEN", "cost": 80000, "refs": ["21003-50", "21003-1"], "genders": ["Dama", "Hombre"], "image_hint": "‎IMG-20260327-WA0059.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260327-WA0059_s5r04o", "description": "*ALEXANDER MCQUEEN*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻21003-50\nCABALLERO👦🏻21003-1\n$80.000💸💸"}, {"name": "ARMANI EXCHANGE", "cost": 65000, "refs": ["13043-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0068.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0068_jial8x", "description": "*ARMANI EXCHANGE*🐦‍🔥🐦‍🔥\nHombre 👨 13043-2\n*$65.000*💸💸"}, {"name": "ARMANI EXCHANGE", "cost": 65000, "refs": ["13043-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0032.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0032_z19tyw", "description": "*ARMANI EXCHANGE*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO 👦🏻13043-3\n$65.000💸💸"}, {"name": "ARMANI EXCHANGE", "cost": 65000, "refs": ["13043-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0030.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0030_jfj6f7", "description": "*ARMANI EXCHANGE*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO 👦🏻13043-5\n$65.000💸💸"}, {"name": "ARMANI EXCHANGE SEA", "cost": 95000, "refs": ["13042-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0089.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0089_sun01n", "description": "*ARMANI EXCHANGE SEA*🐦‍🔥🐦‍🔥\nHombre 👨 13042-4\n*$95.000*"}, {"name": "ASICS KAYANO 14", "cost": 70000, "refs": ["13046-53"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0062.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0062_crhph4", "description": "*ASICS KAYANO 14*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 13046-53\n*$70.000*💸💸"}, {"name": "BAPE STAR", "cost": 75000, "refs": ["13049-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2620.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2620_lv6u7n", "description": "*BAPE STAR*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 13049-1\n*$75.000*💸💸"}, {"name": "BAPE STAR", "cost": 75000, "refs": ["13049-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2619.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2619_yauyum", "description": "*BAPE STAR*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 13049-2\n*$75.000*💸💸"}, {"name": "BAPE STAR", "cost": 75000, "refs": ["13049-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0140.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0140_xkoaag", "description": "*BAPE STAR*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 13049-5\n*$75.000*💸💸"}, {"name": "BAPE STAR", "cost": 75000, "refs": ["13049-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2616.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2616_z5uuyg", "description": "*BAPE STAR*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 13049-6\n*$75.000*💸💸"}, {"name": "BAPE STAR", "cost": 75000, "refs": ["13049-7"], "genders": ["Hombre"], "image_hint": "<Multimedia omitido>", "image": "", "description": "*BAPE STAR*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 13049-7\n*$75.000*💸💸"}, {"name": "CALVIN KLEIN JEANS", "cost": 60000, "refs": ["13044-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0069.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0069_fuupw4", "description": "*CALVIN KLEIN JEANS*🚨🚨\nHombre 🧑🏻 13044-1\n*$60.000*💰💨"}, {"name": "DIESEL 1978", "cost": 80000, "refs": ["1440-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0070.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0070_jbakgz", "description": "*DIESEL 1978*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨1440-2\n*$80.000*💸💸"}, {"name": "DIESEL 1978", "cost": 80000, "refs": ["1440-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0101.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0101_ndjyvk", "description": "*DIESEL 1978*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨1440-3\n*$80.000*💸💸"}, {"name": "DIESEL FLV", "cost": 90000, "refs": ["1142-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0092.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0092_rgzmhw", "description": "*DIESEL FLV*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1142-2\n*$95.000*💸💸"}, {"name": "DIESEL FLV", "cost": 90000, "refs": ["1142-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0090.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0090_n7j4ir", "description": "*DIESEL FLV*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1142-5\n*$95.000*💸💸"}, {"name": "DIESEL FLV", "cost": 90000, "refs": ["1142-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0094.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0094_epe5st", "description": "*DIESEL FLV*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1142-6\n*$95.000*💸💸"}, {"name": "DIESEL FLV", "cost": 90000, "refs": ["1142-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0093.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0093_irsq3f", "description": "*DIESEL FLV*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1142-7\n*$95.000*💸💸"}, {"name": "DIESEL FLV", "cost": 90000, "refs": ["1142-9"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0091.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0091_bym6tu", "description": "*DIESEL FLV*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1142-9\n*$95.000*💸💸"}, {"name": "DIESEL ROU", "cost": 80000, "refs": ["1438-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0035.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0035_i1fpcp", "description": "*DIESEL ROU*🐦‍🔥🐦‍🔥\nHombre 👨1438-4 \n*$80.000*💸💸"}, {"name": "DIESEL ROU", "cost": 80000, "refs": ["1438-6"], "genders": ["Hombre"], "image_hint": "<Multimedia omitido>", "image": "", "description": "*DIESEL ROU*🐦‍🔥🐦‍🔥\nHombre 👨1438-6\n*$80.000*💸💸"}, {"name": "DIESEL ROU", "cost": 80000, "refs": ["1438-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0100.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0100_nu0i7u", "description": "*DIESEL ROU*🐦‍🔥🐦‍🔥\nHombre 👨1438-7\n*$80.000*💸💸"}, {"name": "DOLCE GABBANA", "cost": 95000, "refs": ["60005-51"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0043.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0043_kbkbru", "description": "*DOLCE GABBANA*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻60005-51\n$95.000💸💸"}, {"name": "HUGO BOSS KAI", "cost": 80000, "refs": ["10004-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0071.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0071_bns3fw", "description": "*HUGO BOSS KAI*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨10004-1\n*$80.000*💸💸"}, {"name": "HUGO BOSS PARKOUR", "cost": 80000, "refs": ["10012-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0098.jpg (archivo adjunto)", "image": "", "description": "*HUGO BOSS PARKOUR*🐦‍🔥🐦‍🔥\nHombre 👨 10012-2\n*$80.000*💸💸"}, {"name": "HUGO BOSS PARKOUR", "cost": 80000, "refs": ["10012-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0099.jpg (archivo adjunto)", "image": "", "description": "*HUGO BOSS PARKOUR*🐦‍🔥🐦‍🔥\nHombre 👨 10012-4\n*$80.000*💸💸"}, {"name": "HUGO BOSS PARKOUR", "cost": 80000, "refs": ["10012-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0033.jpg (archivo adjunto)", "image": "", "description": "*HUGO BOSS PARKOUR*🐦‍🔥🐦‍🔥\nHombre 👨 10012-5\n*$80.000*💸💸"}, {"name": "JORDAN CADENCE 23", "cost": 85000, "refs": ["50014-23"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA0513.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA0513_i9pgbe", "description": "*NK JORDAN CADENCE*🐦‍🔥🐦‍🔥\nHombre 👨 50014-23\n*$105.000*💸💸"}, {"name": "JORDAN RETRO 11", "cost": 60000, "refs": ["50266-4", "50266-52"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260319-WA0105.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA0105_gsgybi", "description": "*JORDAN RETRO 11*🚨🚨🚨\nHombre 👨🏻 50266-4\nDama 👩🏻 50266-52\n*$60.000*💰💨\n*BAJO DE PRECIO*🚨🚨🚨"}, {"name": "LACOSTE ELITE", "cost": 75000, "refs": ["2125-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0097.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0097_f39urb", "description": "*LACOSTE ELITE*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2125-6\n*$75.000*💸💸"}, {"name": "LACOSTE PARTNER", "cost": 75000, "refs": ["2129-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0103.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0103_gkxwdp", "description": "*LACOSTE PARTNER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨2129-1\n*$75.000*💸💸"}, {"name": "LACOSTE PARTNER", "cost": 75000, "refs": ["2129-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0073.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0073_gbkwgt", "description": "*LACOSTE PARTNER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨2129-3\n*$75.000*💸💸"}, {"name": "LACOSTE PARTNER", "cost": 75000, "refs": ["2129-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0075.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0075_mrdfr0", "description": "*LACOSTE PARTNER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨2129-4\n*$75.000*💸💸"}, {"name": "LACOSTE PARTNER", "cost": 75000, "refs": ["2129-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0072.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0072_qs2v2y", "description": "*LACOSTE PARTNER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2129-5 \n*$75.000*💸💸"}, {"name": "LACOSTE PARTNER", "cost": 75000, "refs": ["2129-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0076.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0076_tl38cf", "description": "*LACOSTE PARTNER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨2129-7\n*$75.000*💸💸"}, {"name": "LACOSTE PARTNER", "cost": 75000, "refs": ["2129-8"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0074.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0074_a456ad", "description": "*LACOSTE PARTNER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨2129-8\n*$75.000*💸💸"}, {"name": "LE COQ DERBY", "cost": 85000, "refs": ["2329-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0016.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0016_bp0tnb", "description": "*LE COQ DERBY*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻2329-7\n$85.000💸💸\n1/04/26, 9:59 a. m. - ‎~ FENIX 🐦‍🔥 añadió a +57 311 4301758, +57 314 6838479, +57 315 6219962, +57 317 2807798 y +57 322 4434983."}, {"name": "LE COQ DERBY", "cost": 85000, "refs": ["2329-9"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0036.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0036_o9m0cd", "description": "*LE COQ DERBY*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2329-9\n*$85.000*💸💸"}, {"name": "LE COQ PLATINIUM", "cost": 90000, "refs": ["2327-51"], "genders": ["Dama"], "image_hint": "‎IMG-20260319-WA2612.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2612_xtg2ir", "description": "*LE COQ PLATINIUM*🐦‍🔥🐦‍🔥\nDama 👧 2327-51\n*$90.000*"}, {"name": "LE COQ RACERONE", "cost": 75000, "refs": ["2324-10"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0054.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0054_gyfcf0", "description": "*LE COQ RACERONE*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2324-10\n*$75.000*💸💸"}, {"name": "LE COQ RACERONE", "cost": 75000, "refs": ["2324-13"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0055.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0055_cvzywd", "description": "*LE COQ RACERONE*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2324-13\n*$75.000*💸💸"}, {"name": "LE COQ RACERONE", "cost": 75000, "refs": ["2324-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0051.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0051_voqbyo", "description": "*LE COQ RACERONE*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2324-5\n*75.000*💸💸"}, {"name": "LE COQ RACERONE", "cost": 75000, "refs": ["2324-53"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0053.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0053_jhesvm", "description": "*LE COQ RACERONE*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 2324-53\n*75.000*💸💸"}, {"name": "LE COQ RACERONE", "cost": 75000, "refs": ["2324-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0052.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0052_lrn14l", "description": "*LE COQ RACERONE*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2324-7\n*75.000*💸💸"}, {"name": "LE COQ SP", "cost": 65000, "refs": ["2328-52"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0056.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0056_pwwss0", "description": "*LE COQ SP*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 2328-52\n*$65.000*💸💸"}, {"name": "LE COQ SP", "cost": 65000, "refs": ["2328-55"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0029.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0029_z6mqwh", "description": "*LE COQ SP*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 2328-55\n*$65.000*💸💸"}, {"name": "LE COQ SP", "cost": 65000, "refs": ["2328-9"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0057.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0057_wn6osg", "description": "*LE COQ SP*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2328-9\n*$65.000*💸💸"}, {"name": "LE COQ SPORTIF", "cost": 80000, "refs": ["2326-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0049.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0049_gmxblu", "description": "*LE COQ SPORTIF*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2326-3\n*$80.000*💸💸💸"}, {"name": "LE COQ SPORTIF", "cost": 80000, "refs": ["2326-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0028.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0028_luapkb", "description": "*LE COQ SPORTIF*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 2326-6\n*$80.000*"}, {"name": "LOUIS VUITTON", "cost": 75000, "refs": ["12003-54"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0123.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0123_fjshxq", "description": "*LOUIS VUITTON*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻12003-54\n$75.000💸💸"}, {"name": "LOUIS VUITTON", "cost": 75000, "refs": ["12003-55"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0122.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0122_tt7ejf", "description": "*LOUIS VUITTON*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻12003-55\n$75.000💸💸"}, {"name": "LOUIS VUITTON", "cost": 75000, "refs": ["12003-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0121.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0121_pggpc5", "description": "*LOUIS VUITTON*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻12003-6\n$75.000💸💸"}, {"name": "NB 1906R", "cost": 80000, "refs": ["1649-10", "1649-55"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260319-WA2615.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2615_kg4kcs", "description": "*NB 1906R*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1649-10\nDama 👧 1649-55\n*$80.000*💸💸"}, {"name": "NB 1906R", "cost": 80000, "refs": ["1649-9"], "genders": ["Hombre"], "image_hint": "‎IMG-20260330-WA0075.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260330-WA0075_oaofkd", "description": "*NB 1906R*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1649-9\n*$80.000*💸💸"}, {"name": "NB 9060", "cost": 80000, "refs": ["1643-25", "1643-69"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0058.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0058_ttsfpc", "description": "*NB 9060*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1643-25\nDama 👧 1643-69\n*$80.000*💸💸"}, {"name": "NB 9060", "cost": 80000, "refs": ["1643-28"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0104.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0104_kfrw1d", "description": "*NB 9060*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1643-28\n*$80.000*💸💸"}, {"name": "NB 9060", "cost": 80000, "refs": ["1643-38"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0059.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0059_wn86gt", "description": "*NB 9060*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 1643-38 \n*$80.000*💸💸"}, {"name": "NB 9060", "cost": 80000, "refs": ["1643-71"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0060.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0060_pgrgvz", "description": "*NB 9060*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 1643-71\n*$80.000*💸💸"}, {"name": "NEW BALANCE", "cost": 80000, "refs": ["1643-95"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0031.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0031_r2oavv", "description": "*NEW BALANCE* 🐦‍🔥🐦‍🔥🐦‍🔥\nDAMA 👧🏻1643-95\n$80.000💸💸"}, {"name": "NEW BALANCE", "cost": 85000, "refs": ["1649-14"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0064.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0064_zgvtun", "description": "*NEW BALANCE*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO 👦🏻1649-14\n$85.000💸💸"}, {"name": "NEW BALANCE 1000", "cost": 90000, "refs": ["1661-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0087.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0087_nensps", "description": "*NEW BALANCE 1000*🐦‍🔥🐦‍🔥\nHombre 👨 1661-4\n$90.000💸💸"}, {"name": "NEW BALANCE 1000", "cost": 90000, "refs": ["1661-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0034.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0034_pqzvxk", "description": "*NEW BALANCE 1000*🐦‍🔥🐦‍🔥\nDama 👧 1661-50\n$90.000💸💸"}, {"name": "NEW BALANCE 1906R", "cost": 80000, "refs": ["1649-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260318-WA0195.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0195_aaizwc", "description": "*NEW BALANCE 1906R*\nHombre 👨 1649-6\n*$80.000*💸💸"}, {"name": "NEW BALANCE 1906R", "cost": 80000, "refs": ["1649-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2614.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2614_kwe23g", "description": "*NEW BALANCE 1906R*\nHombre 👨 1649-7\n*$80.000*💸💸"}, {"name": "NEW BALANCE 530", "cost": 75000, "refs": ["1668-50", "1668-1"], "genders": ["Dama", "Hombre"], "image_hint": "‎IMG-20260320-WA0127.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0127_o7brqk", "description": "*NEW BALANCE 530*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻1668-50\nCABALLERO👦🏻1668-1\n$75.000💸💸"}, {"name": "NEW BALANCE 9060", "cost": 80000, "refs": ["1643-12"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0061.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0061_j30y9v", "description": "*NEW BALANCE 9060*🐦‍🔥🐦‍🔥\nHombre 👨 1643-12\n*$80.000*"}, {"name": "NIKE -6000", "cost": 80000, "refs": ["50255-11"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2947.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2947_lktfcb", "description": "*NIKE -6000*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50255-11\n$80.000💸💸"}, {"name": "NIKE -6000", "cost": 80000, "refs": ["50255-14"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2948.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2948_eraf4m", "description": "*NIKE -6000*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50255-14\n$80.000💸💸"}, {"name": "NIKE -6000", "cost": 80000, "refs": ["50255-15"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2949.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2949_gtuuor", "description": "*NIKE -6000*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50255-15\n$80.000💸💸"}, {"name": "NIKE -6000", "cost": 80000, "refs": ["50255-16"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2946.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2946_podnh0", "description": "*NIKE -6000*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50255-16\n$80.000💸💸"}, {"name": "NIKE AIR 3D", "cost": 85000, "refs": ["50343-1", "50343-50"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260318-WA0196.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0196_ucabb5", "description": "*NIKE AIR 3D*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 50343-1\nDama 👧 50343-50\n*$85.000*💸💸"}, {"name": "NIKE AIR 3D", "cost": 85000, "refs": ["50343-4", "50343-53"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0046.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0046_vmyub6", "description": "*NIKE AIR 3D*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 50343-4\nDama 👧 50343-53\n*$85.000*💸💸"}, {"name": "NIKE AIR 3D", "cost": 85000, "refs": ["50343-5", "50343-54"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0045.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0045_nqtzrz", "description": "*NIKE AIR 3D*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 50343-5\nDama 👧 50343-54\n*$85.000*💸💸"}, {"name": "NIKE AIR 3D", "cost": 85000, "refs": ["50343-6", "50343-55"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260318-WA0178.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0178_pkuyrx", "description": "*NIKE AIR 3D*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 50343-6\nDama 👧 50343-55\n*$85.000*💸💸"}, {"name": "NIKE AIR FORCE ONE", "cost": 70000, "refs": ["50270-1", "50270-50"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0048.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0048_uhtjq3", "description": "*NIKE AIR FORCE ONE*🐦‍🔥🐦‍🔥\nHombre 👨 50270-1 \nDama 👧 50270-50 \n*$70.000*💸💸"}, {"name": "NIKE AIR MAX", "cost": 80000, "refs": ["50209-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2610.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2610_m6f479", "description": "*NIKE AIR MAX*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻50209-4\n$80.000💸💸💸"}, {"name": "NIKE AIR MAX", "cost": 80000, "refs": ["50209-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0113.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0113_aoaseb", "description": "*NIKE AIR MAX*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻50209-7\n$80.000💸💸💸"}, {"name": "NIKE AIR MAX 90", "cost": 65000, "refs": ["50209-9"], "genders": ["Hombre"], "image_hint": "‎IMG-20260318-WA0156.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0156_ezcmla", "description": "*NIKE AIR MAX 90*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 50209-9 \n*$65.000*💸💸"}, {"name": "NIKE AIR MAX V2K", "cost": 80000, "refs": ["50129-100"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0077.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0077_l2i9l9", "description": "*NIKE AIR MAX V2K*🐦‍🔥🐦‍🔥\nDama 👧 50129-100\n$80.000"}, {"name": "NIKE ALPHA", "cost": 70000, "refs": ["50338-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260318-WA0157.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0157_rzy3lb", "description": "NIKE AlPAHP🐦‍🔥🐦‍🔥\nDama👧🏻 50338-50\n*$70.000*💸💸"}, {"name": "NIKE CORRELATE", "cost": 80000, "refs": ["50257-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0126.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0126_dzfoye", "description": "*NIKE CORRELATE*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻50257-1\n$80.000💸💸"}, {"name": "NIKE CORTEZ", "cost": 70000, "refs": ["50066-101", "50066-100"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0108.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0108_x6npjs", "description": "*NIKE CORTEZ*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻50066-101\nDAMA👧🏻50066-100\n$70.000💸💸💸"}, {"name": "NIKE CORTEZRECARGA CABALLERO", "cost": 70000, "refs": ["50066-103", "50066-102"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0107.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0107_rbvyr0", "description": "*NIKE CORTEZ*🐦‍🔥🐦‍🔥🐦‍🔥🚨*RECARGA CABALLERO*🚨\nHombre 👦🏻 50066-103\nDAMA 👧🏻50066-102\n*$70.000*💸💸"}, {"name": "NIKE INITIATOR", "cost": 75000, "refs": ["50340-56"], "genders": ["Dama"], "image_hint": "‎IMG-20260330-WA0976.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260330-WA0976_dl2j8f", "description": "*NIKE INITIATOR*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 50340-56 \n*$75.000*💸💸"}, {"name": "NIKE INITIATOR 2s", "cost": 75000, "refs": ["50340-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260330-WA0978.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260330-WA0978_s2kihh", "description": "*NIKE INITIATOR 2s*🐦‍🔥🐦‍🔥\nHombre 👨50340-4\n*$75.000*💸💸"}, {"name": "NIKE INITIATOR 2s", "cost": 75000, "refs": ["50340-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260330-WA0975.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260330-WA0975_rofaej", "description": "*NIKE INITIATOR 2s*🐦‍🔥🐦‍🔥\nDama 👧 50340-50 \n*$75.000*💸💸"}, {"name": "NIKE INITIATOR 2s", "cost": 75000, "refs": ["50340-5", "50340-54"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260330-WA0977.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260330-WA0977_gfeuvi", "description": "*NIKE INITIATOR 2s*🐦‍🔥🐦‍🔥\nHombre 👨50340-5\nDama 👧 50340-54\n*$75.000*💸💸"}, {"name": "NIKE INTERNATIONAL", "cost": 55000, "refs": ["50013-50"], "genders": ["Dama"], "image_hint": "<Multimedia omitido>", "image": "", "description": "*NIKE INTERNATIONAL*🐦‍🔥🐦‍🔥\nDama 👧 50013-50 \n*$55.000*💸💸\n(36,38,39)"}, {"name": "NIKE JORDAN", "cost": 80000, "refs": ["50218-52", "50218-3"], "genders": ["Dama", "Hombre"], "image_hint": "‎IMG-20260320-WA0132.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0132_ygi96t", "description": "*NIKE JORDAN*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA 👧🏻50218-52\nCABALLERO👦🏻50218-3\n$80.000💸💸"}, {"name": "NIKE JT2", "cost": 80000, "refs": ["50275-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0134.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0134_khrfbe", "description": "*NIKE JT2*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50275-2\n$80.000💸💸"}, {"name": "NIKE JT2", "cost": 80000, "refs": ["50275-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0133.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0133_ye57aj", "description": "*NIKE JT2*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50275-3\n$80.000💸💸"}, {"name": "NIKE KOBE PROTO 5", "cost": 75000, "refs": ["50298-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA0518.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA0518_obd0da", "description": "*NIKE KOBE PROTO 5*🚨🚨🚨\nHombre 👨🏻 50298-2\n*$75.000*💰💨\n*BAJO DE PRECIO*🚨🚨🚨"}, {"name": "NIKE MCR", "cost": 110000, "refs": ["50302-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0015.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0015_igrhjg", "description": "*NIKE MCR*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻50302-2\n$110.000💸💸"}, {"name": "NIKE MONARCH", "cost": 85000, "refs": ["50350-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260326-WA0142.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260326-WA0142_j4rvg8", "description": "*NIKE MONARCH*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50350-1\n$85.000💸💸"}, {"name": "NIKE MONARCH", "cost": 85000, "refs": ["50350-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260326-WA0143.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260326-WA0143_hj0u20", "description": "*NIKE MONARCH*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50350-2\n$85.000💸💸"}, {"name": "NIKE MONARCH", "cost": 85000, "refs": ["50350-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260326-WA0144.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260326-WA0144_kjcp9r", "description": "*NIKE MONARCH*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50350-3\n$85.000💸💸"}, {"name": "NIKE MONARCH", "cost": 85000, "refs": ["50350-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260326-WA0145.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260326-WA0145_iymys4", "description": "*NIKE MONARCH*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50350-4\n$85.000💸💸\n26/03/26, 10:33 a. m. - ‎~ Lilo añadió a +57 301 5591050.\n26/03/26, 12:09 p. m. - ‎+57 317 1667726 cambió los ajustes de este grupo para permitir que solo quienes lo administran puedan añadir a otros miembros."}, {"name": "NIKE P-6000", "cost": 75000, "refs": ["50255-10"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0137.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0137_h0z5ii", "description": "*NIKE P-6000*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50255-10\n$75.000💸💸"}, {"name": "NIKE P-6000", "cost": 80000, "refs": ["50255-80"], "genders": ["Dama"], "image_hint": "‎IMG-20260325-WA2950.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2950_cypw19", "description": "*NIKE P-6000*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻50255-80\n$75.000💸💸"}, {"name": "NIKE P-6000NUEVO", "cost": 80000, "refs": ["50255-50", "50255-1"], "genders": ["Dama", "Hombre"], "image_hint": "‎IMG-20260319-WA2625.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2625_axr0cy", "description": "*NIKE P-6000*🐦‍🔥🐦‍🔥🐦‍🔥🚨*NUEVO🚨*\nDAMA👧🏻 50255-50\nCABALLERO👦🏻50255-1\n$80.000💸💸"}, {"name": "NIKE P-7000", "cost": 70000, "refs": ["50339-55"], "genders": ["Dama"], "image_hint": "‎IMG-20260319-WA2628.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2628_tgze3s", "description": "*NIKE P-7000*🐦‍🔥🐦‍🔥🐦‍🔥\nDama👦🏻 50339-55\n$70.000💸💸"}, {"name": "NIKE PARIS LOW", "cost": 80000, "refs": ["50052-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0044.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0044_uzzpfl", "description": "*NIKE PARIS LOW*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻50052-1\n$80.000💸💸"}, {"name": "NIKE PARIS LOW", "cost": 80000, "refs": ["50052-50", "50052-1"], "genders": ["Dama", "Hombre"], "image_hint": "‎IMG-20260320-WA0044.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0044_uzzpfl", "description": "*NIKE PARIS LOW*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA 👧🏻50052-50\nCABALLERO👦🏻50052-1\n$80.000💸💸"}, {"name": "NIKE RETRO 1", "cost": 80000, "refs": ["50053-69"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0138.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0138_kqi7cj", "description": "*NIKE RETRO 1*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻 50053-69\n$80.000💸💸"}, {"name": "NIKE RETRO 3", "cost": 85000, "refs": ["50004-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0125.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0125_dkdjyj", "description": "*NIKE RETRO 3*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50004-2\n$85.000💸💸"}, {"name": "NIKE RETRO 3", "cost": 85000, "refs": ["50004-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0135.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0135_izfifl", "description": "*NIKE RETRO 3*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50004-6\n$85.000💸💸"}, {"name": "NIKE RETRO 7", "cost": 95000, "refs": ["50307-55", "50307-6"], "genders": ["Dama", "Hombre"], "image_hint": "‎IMG-20260319-WA2623.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2623_lseies", "description": "*NIKE RETRO 7*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻50307-55\nCABALLERO👦🏻50307-6\n$95.000💸💸"}, {"name": "NIKE RETRO 7", "cost": 95000, "refs": ["50307-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2622.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2622_ppn5tc", "description": "*NIKE RETRO 7*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50307-7\n$95.000💸💸"}, {"name": "NIKE RIDENUEVO", "cost": 90000, "refs": ["50351-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2635.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2635_roubud", "description": "*NIKE RIDE*🐦‍🔥🐦‍🔥🐦‍🔥🚨*NUEVO*🚨\nCABALLERO 👦🏻50351-2\n$90.000💸💸💸"}, {"name": "NIKE RIDENUEVO", "cost": 90000, "refs": ["50351-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2636.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2636_dhjwj8", "description": "*NIKE RIDE*🐦‍🔥🐦‍🔥🐦‍🔥🚨*NUEVO*🚨\nCABALLERO 👦🏻50351-3\n$90.000💸💸💸"}, {"name": "NIKE RIDENUEVO", "cost": 90000, "refs": ["50351-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0110.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0110_c51rja", "description": "*NIKE RIDE*🐦‍🔥🐦‍🔥🐦‍🔥🚨*NUEVO*🚨\nDAMA👧🏻50351-50\n$90.000💸💸💸"}, {"name": "NIKE RIDENUEVO", "cost": 90000, "refs": ["50351-51"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0109.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0109_nahcdl", "description": "*NIKE RIDE*🐦‍🔥🐦‍🔥🐦‍🔥🚨*NUEVO*🚨\nDAMA👧🏻50351-51\n$90.000💸💸💸"}, {"name": "NIKE SHOX", "cost": 90000, "refs": ["50153-10"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2955.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2955_stid06", "description": "*NIKE SHOX*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50153-10\n$90.000💸💸"}, {"name": "NIKE SHOX", "cost": 90000, "refs": ["50153-11"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2953.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2953_xakhh8", "description": "*NIKE SHOX*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50153-11\n$90.000💸💸"}, {"name": "NIKE SHOX", "cost": 85000, "refs": ["50153-12"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2952.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2952_ntng2c", "description": "*NIKE SHOX*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50153-12\n$85.000💸💸"}, {"name": "NIKE SHOX", "cost": 90000, "refs": ["50153-13"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2954.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2954_rzco9c", "description": "*NIKE SHOX*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50153-13\n$90.000💸💸"}, {"name": "NIKE SHOX", "cost": 85000, "refs": ["50153-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0119.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0119_qn0vup", "description": "*NIKE SHOX*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50153-5\n$85.000💸💸"}, {"name": "NIKE SHOX", "cost": 85000, "refs": ["50153-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2951.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2951_mpoptb", "description": "*NIKE SHOX R4*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 50153-6\n*$90.000*💸"}, {"name": "NIKE SHOX", "cost": 85000, "refs": ["50153-8"], "genders": ["Hombre"], "image_hint": "<Multimedia omitido>", "image": "", "description": "*NIKE SHOX*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50153-8\n$85.000💸💸"}, {"name": "NIKE SHOX", "cost": 85000, "refs": ["50153-9"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0120.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0120_dwwmcs", "description": "*NIKE SHOX*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50153-9\n$85.000💸💸"}, {"name": "NIKE SHOX R4", "cost": 85000, "refs": ["50153-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2609.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2609_cgmxcm", "description": "*NIKE SHOX R4*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 50153-2\n*$90.000*💸"}, {"name": "NIKE SHOX R4", "cost": 90000, "refs": ["50153-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0066.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0066_qfwozr", "description": "*NIKE SHOX R4*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 50153-7\n*$90.000*💸"}, {"name": "NIKE TALWIND", "cost": 100000, "refs": ["50348-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0128.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0128_c62j4i", "description": "*NIKE TALWIND*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻50348-1\n$100.000💸💸"}, {"name": "NIKE TRAIL WILDHORSE", "cost": 95000, "refs": ["50345-52"], "genders": ["Dama"], "image_hint": "‎IMG-20260319-WA2629.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2629_sgmero", "description": "*NIKE TRAIL WILDHORSE*🐦‍🔥\n🚨 RECARGA 🚨\nDama 50345-52👧\n*$95.000*💸💸"}, {"name": "NIKE TRAVIS SCOTT", "cost": 75000, "refs": ["50273-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2618.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2618_c1vfwb", "description": "*NIKE TRAVIS SCOTT*🐦‍🔥🐦‍🔥\nHombre 👨 50273-1\n*$75.000*"}, {"name": "NIKE V3K", "cost": 65000, "refs": ["50289-56"], "genders": ["Dama"], "image_hint": "‎IMG-20260318-WA0164.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0164_bl76ay", "description": "*NIKE V3K*🐦‍🔥🐦‍🔥\nDama 👧 50289-56\n*$65.000*"}, {"name": "NIKE V3K", "cost": 65000, "refs": ["50289-57"], "genders": ["Dama"], "image_hint": "‎IMG-20260318-WA0165.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0165_paidj9", "description": "*NIKE V3K*🐦‍🔥🐦‍🔥\nDama 👧 50289-57\n*$65.000*"}, {"name": "NIKE VOMERO", "cost": 75000, "refs": ["50316-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA0514.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA0514_wpsekr", "description": "*NIKE VOMERO*🚨🚨🚨\nHombre 👨🏻 50316-1\n*$75.000*💰💨\n*BAJO DE PRECIO*🚨🚨🚨"}, {"name": "NIKE VOMERO", "cost": 75000, "refs": ["50316-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA0516.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA0516_ykjame", "description": "*NIKE VOMERO*🚨🚨🚨\nHombre 👨🏻 50316-2\n*$75.000*💰💨\n*BAJO DE PRECIO*🚨🚨🚨"}, {"name": "NIKE VOMERO", "cost": 75000, "refs": ["50316-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA0517.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA0517_qyrfbf", "description": "*NIKE VOMERO*🚨🚨🚨\nHombre 👨🏻 50316-3\n*$75.000*💰💨\n*BAJO DE PRECIO*🚨🚨🚨"}, {"name": "NIKE VOMERO", "cost": 75000, "refs": ["50316-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA0515.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA0515_wirzhb", "description": "*NIKE VOMERO*🚨🚨🚨\nHombre 👨🏻 50316-4\n*$75.000*💰💨\n*BAJO DE PRECIO*🚨🚨🚨"}, {"name": "NIKE WILDHORSENUEVO", "cost": 90000, "refs": ["50345-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0114.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0114_muregh", "description": "*NIKE WILDHORSE*🐦‍🔥🐦‍🔥🐦‍🔥🚨*NUEVO*🚨\nDAMA👧🏻50345-50\n$90.000💸💸💸"}, {"name": "NK AIR MAX TN PLUSRECARGA DE DAMA", "cost": 70000, "refs": ["50063-2", "50063-50"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260319-WA2630.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2630_slsgmm", "description": "*NK AIR MAX TN PLUS*🐦‍🔥🐦‍🔥\nHombre 👨 50063-2 \nDama 👧 50063-50\n*$70.000*💸💸"}, {"name": "NK COMMANDNUEVO", "cost": 75000, "refs": ["50177-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0111.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0111_yhogz9", "description": "*NK COMMAND*🐦‍🔥🐦‍🔥🐦‍🔥🚨**NUEVO*🚨\nHombre 👨 50177-5\n$75.000💸💸"}, {"name": "NK P6000", "cost": 80000, "refs": ["50255-13", "50255-60"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260330-WA0979.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260330-WA0979_zzts07", "description": "*NK P6000*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 50255-13\nDama 👧 50255-60\n*$80.000*💸💸"}, {"name": "NK PEGASUS TRAIL", "cost": 70000, "refs": ["50333-51"], "genders": ["Dama"], "image_hint": "‎IMG-20260318-WA0170.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0170_piizew", "description": "*NK PEGASUS TRAIL*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 50333-51\n*$70.000*💸💸"}, {"name": "OFF WHITE BREGHB", "cost": 85000, "refs": ["13039-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260318-WA0167.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0167_ilmtrs", "description": "*OFF WHITE BREGHB*🐦‍🔥🐦‍🔥\nHombre 👨 13039-1\n*$85.000*💸💸"}, {"name": "OFF WHITE BREGHB", "cost": 90000, "refs": ["13039-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260318-WA0166.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0166_zw5atb", "description": "*OFF WHITE BREGHB*🐦‍🔥🐦‍🔥🐦‍🔥 \nHombre 👨 13039-2 \n*$90.000*💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0002.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0002_idcuhd", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-1\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0007.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0007_g4j4x6", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-3\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0004.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0004_ngsr2j", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-4\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-52"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0011.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0011_n0yoc2", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-52\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-53"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0012.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0012_x0jjhm", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-53\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-54"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0010.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0010_wmehuj", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-54\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-55"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0013.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0013_aj5okl", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-55\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-57"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0014.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0014_tg5dsu", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-57\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0008.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0008_i1y3xr", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-6\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0009.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0009_rtsklw", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-7\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13048-8"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0005.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0005_afsl6o", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13048-8\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13053-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0006.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0006_yzajfy", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13053-1\n$70.000💸💸"}, {"name": "ON CLOUD", "cost": 70000, "refs": ["13053-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260401-WA0003.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260401-WA0003_btcfpj", "description": "*ON CLOUD*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻13053-3\n$70.000💸💸"}, {"name": "ON CLOUD TILT", "cost": 80000, "refs": ["13047-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260319-WA2601.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2601_i9ektz", "description": "*ON CLOUD TILT* 🐦‍🔥🐦‍🔥🐦‍🔥 \nDama 👩🏻13047-50 \n*$80.000*💸💸"}, {"name": "ON CLOUD TILT Hombre 13047-2", "cost": 80000, "refs": ["13047-51"], "genders": ["Dama"], "image_hint": "‎IMG-20260319-WA2603.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2603_bjedq5", "description": "ON CLOUD TILT Hombre 13047-2\nRef: 13047-51"}, {"name": "ON CLOUDNOVA", "cost": 80000, "refs": ["13045-1", "13045-51"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260319-WA2602.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2602_gl12lx", "description": "*ON CLOUDNOVA*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 13045-1\nDama 👧 13045-51\n*$80.000*💸💸"}, {"name": "ON CLOUDNOVA", "cost": 80000, "refs": ["13045-2", "13045-52"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260319-WA2631.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2631_absg1c", "description": "*ON CLOUDNOVA*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 13045-2\nDama 👧 13045-52\n*$80.000*💸💸"}, {"name": "ON CLOUDNOVA", "cost": 80000, "refs": ["13045-3", "13045-53"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260319-WA2632.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2632_btbiic", "description": "*ON CLOUDNOVA*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 13045-3\nDama 👧 13045-53\n*$80.000*💸💸"}, {"name": "ON CLOUDNOVA", "cost": 80000, "refs": ["13045-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0106.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0106_jycwmf", "description": "*ON CLOUDNOVA*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 13045-50\n*$80.000*💸💸"}, {"name": "ON CLOUDNUEVO", "cost": 75000, "refs": ["13052-1", "13052-50"], "genders": ["Hombre", "Dama"], "image_hint": "‎IMG-20260320-WA0112.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0112_bcvnnh", "description": "*ON CLUD🐦‍🔥🐦‍🔥🐦‍🔥🚨*NUEVO*🚨\nCABALLERO 👦🏻13052-1\nDAMA👧🏻13052-50\n$75.000💸💸💸"}, {"name": "PUMA CALIFORNIA", "cost": 85000, "refs": ["1202-2"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2600.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2600_l7oerj", "description": "*PUMA CALIFORNIA*🐦‍🔥🐦‍🔥\nHombre 👨 1202-2\n*$85.000*"}, {"name": "PUMA CALIFORNIA", "cost": 85000, "refs": ["1202-3"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2613.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2613_rld1jk", "description": "*PUMA CALIFORNIA*🐦‍🔥🐦‍🔥\nHombre 👨 1202-3\n*$85.000*"}, {"name": "PUMA PALERMO", "cost": 80000, "refs": ["1285-4"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0116.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0116_py4hpu", "description": "*PUMA PALERMO*🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻1285-4\n$80.000💸💸"}, {"name": "PUMA PALERMO", "cost": 80000, "refs": ["1285-5"], "genders": ["Hombre"], "image_hint": "‎IMG-20260319-WA2627.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2627_u1tkkz", "description": "*PUMA PALERMO*🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻1285-5\n$80.000💸💸"}, {"name": "PUMA PALERMO", "cost": 80000, "refs": ["1285-56"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0118.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0118_guthur", "description": "*PUMA PALERMO*🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻1285-56\n$80.000💸💸"}, {"name": "PUMA PALERMO", "cost": 80000, "refs": ["1285-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0117.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0117_b7wkck", "description": "*PUMA PALERMO*🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻1285-6\n$80.000💸💸"}, {"name": "PUMA ROMA BMW", "cost": 80000, "refs": ["1274-50"], "genders": ["Dama"], "image_hint": "‎IMG-20260318-WA0168.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0168_mwfbal", "description": "*PUMA ROMA BMW*🐦‍🔥🐦‍🔥🐦‍🔥 \nDama 👧 1274-50\n*$80.000*💸💸"}, {"name": "RB CL LEATHER", "cost": 85000, "refs": ["0843-10"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0040.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0040_qfpgvu", "description": "*RB CL LEATHER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 0843-10\n*$85.000*💸💸"}, {"name": "RB CL LEATHER", "cost": 85000, "refs": ["0843-51"], "genders": ["Dama"], "image_hint": "‎IMG-20260318-WA0169.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0169_banm2d", "description": "*RB CL LEATHER*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 0843-51 \n*$85.000*💸💸"}, {"name": "RB CL LEATHER", "cost": 85000, "refs": ["0843-52"], "genders": ["Dama"], "image_hint": "‎IMG-20260320-WA0041.jpg (archivo adjunto)", "image": "", "description": "*RB CL LEATHER*🐦‍🔥🐦‍🔥🐦‍🔥\nDama 👧 0843-52\n*$85.000*💸💸"}, {"name": "RB CL LEATHER", "cost": 85000, "refs": ["0843-6"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0038.jpg (archivo adjunto)", "image": "", "description": "*RB CL LEATHER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 0843-6\n*$85.000*💸💸"}, {"name": "RB CL LEATHER", "cost": 85000, "refs": ["0843-7"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0039.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0039_tojuqf", "description": "*RB CL LEATHER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 0843-7\n*$85.000*💸💸"}, {"name": "RB CL LEATHER", "cost": 85000, "refs": ["0843-9"], "genders": ["Hombre"], "image_hint": "‎IMG-20260318-WA0175.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0175_w3qrrz", "description": "*RB CL LEATHER*🐦‍🔥🐦‍🔥🐦‍🔥\nHombre 👨 0843-9\n*$85.000*💸💸"}, {"name": "REEBOK", "cost": 75000, "refs": ["0843-14"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2957.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2957_ztzj3q", "description": "*REEBOK*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻0843-14\n$75.000💸💸"}, {"name": "REEBOK", "cost": 75000, "refs": ["0843-15"], "genders": ["Hombre"], "image_hint": "‎IMG-20260325-WA2956.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260325-WA2956_c44nhv", "description": "*REEBOK*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nCABALLERO👦🏻0843-15\n$75.000💸💸"}, {"name": "REEBOK CLASSIC ANUEL", "cost": 80000, "refs": ["0849-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0115.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0115_ufpbbf", "description": "*REEBOK CLASSIC ANUEL*\nHombre 👨 0849-1\n*$80.000*💸💸"}, {"name": "UNDER ARMOUR", "cost": 90000, "refs": ["2218-50"], "genders": [], "image_hint": "‎IMG-20260318-WA0176.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260318-WA0176_yhcxqb", "description": "*UNDER ARMOUR*\n2218-50👩🏻\n*$90.000*🤑✨"}, {"name": "UNDER ARMOUR", "cost": 90000, "refs": ["2240-1"], "genders": ["Hombre"], "image_hint": "‎IMG-20260320-WA0013.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0013_eesmfk", "description": "*UNDER ARMOUR*🐦‍🔥🐦‍🔥🐦‍🔥\nCABALLERO👦🏻2240-1\n$90.000"}, {"name": "VANS", "cost": 85000, "refs": ["2011-52"], "genders": ["Dama", "Hombre"], "image_hint": "‎IMG-20260319-WA2621.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260319-WA2621_knvn0c", "description": "*VANS*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻2011-52\nCABALLERO👦🏻-3\n$85.000💸💸"}, {"name": "VANS", "cost": 85000, "refs": ["2011-53"], "genders": ["Dama", "Hombre"], "image_hint": "‎IMG-20260320-WA0139.jpg (archivo adjunto)", "image": "https://res.cloudinary.com/dhddjzvie/image/upload/IMG-20260320-WA0139_qigvok", "description": "*VANS*🐦‍🔥🐦‍🔥🐦‍🔥\n🚨*NUEVO*🚨\nDAMA👧🏻2011-53\nCABALLERO👦🏻-4\n$85.000💸💸"}];
+    const STORAGE_KEY = "ali_store_margin_config_v1";
+    let showOverridesOnly = false;
+    let showHints = true;
+    const WHATSAPP_NUMBER_KEY = "ali_store_whatsapp_number_v1";
+
+    function formatCOP(value) {
+      return new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+      }).format(Math.round(value || 0));
+    }
+
+    function roundPrice(value, roundTo) {
+      const step = Number(roundTo || 0);
+      if (!step) return Math.round(value);
+      return Math.ceil(value / step) * step;
+    }
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {
+          globalMargin: 35,
+          roundTo: 5000,
+          globalExtra: 0,
+          overrides: {},
+          whatsNumber: ""
+        };
+        return JSON.parse(raw);
+      } catch {
+        return {
+          globalMargin: 35,
+          roundTo: 5000,
+          globalExtra: 0,
+          overrides: {}
+        };
+      }
+    }
+
+    let config = loadConfig();
+
+    function saveConfig() {
+      config.whatsNumber = document.getElementById("whatsNumber")?.value || config.whatsNumber || "";
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    }
+
+    function productKey(product) {
+      return product.refs.join("|") || product.name;
+    }
+
+    function computeSale(product) {
+      const key = productKey(product);
+      const override = config.overrides[key] || {};
+      const margin = override.margin !== undefined && override.margin !== "" ? Number(override.margin) : Number(config.globalMargin);
+      const extra = override.extra !== undefined && override.extra !== "" ? Number(override.extra) : Number(config.globalExtra);
+      const rawSale = Number(product.cost) * (1 + margin / 100) + extra;
+      const sale = roundPrice(rawSale, config.roundTo);
+      return {
+        margin,
+        extra,
+        sale,
+        gain: sale - Number(product.cost),
+        hasOverride: override.margin !== undefined || override.extra !== undefined
+      };
+    }
+
+    function syncControls() {
+      document.getElementById("globalMargin").value = config.globalMargin;
+      document.getElementById("roundTo").value = String(config.roundTo);
+      document.getElementById("globalExtra").value = config.globalExtra;
+    }
+
+    function updateStats(products) {
+      document.getElementById("statProducts").textContent = products.length;
+      const avgCost = products.reduce((a,p)=>a + Number(p.cost), 0) / (products.length || 1);
+      const avgSale = products.reduce((a,p)=>a + computeSale(p).sale, 0) / (products.length || 1);
+      const avgGain = avgSale - avgCost;
+      document.getElementById("statAvgCost").textContent = formatCOP(avgCost);
+      document.getElementById("statAvgSale").textContent = formatCOP(avgSale);
+      document.getElementById("statAvgGain").textContent = formatCOP(avgGain);
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getWhatsNumber() {
+      return (document.getElementById("whatsNumber")?.value || "").replace(/\D/g, "");
+    }
+
+    async function copyDescription(key) {
+      const product = baseProducts.find(p => productKey(p) === key);
+      if (!product) return;
+      try {
+        await navigator.clipboard.writeText(product.description || "");
+        alert("Descripción copiada");
+      } catch (e) {
+        alert("No se pudo copiar automáticamente.");
+      }
+    }
+
+    function sendWhatsApp(key) {
+      const product = baseProducts.find(p => productKey(p) === key);
+      if (!product) return;
+      const text = encodeURIComponent(product.description || "");
+      const number = getWhatsNumber();
+      const url = number
+        ? `https://wa.me/${number}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+      window.open(url, "_blank");
+    }
+
+    function getFilteredProducts() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const gender = document.getElementById("genderFilter").value;
+      const image = document.getElementById("imageFilter").value;
+      const sortBy = document.getElementById("sortBy").value;
+
+      let items = baseProducts.filter(p => {
+        const saleInfo = computeSale(p);
+        if (showOverridesOnly && !saleInfo.hasOverride) return false;
+        const hay = [p.name, p.refs.join(" "), p.genders.join(" ")].join(" ").toLowerCase();
+        if (q && !hay.includes(q)) return false;
+        if (gender && !p.genders.includes(gender)) return false;
+        if (image === "with" && !p.image) return false;
+        if (image === "without" && p.image) return false;
+        return true;
+      });
+
+      items.sort((a, b) => {
+        if (sortBy === "costAsc") return a.cost - b.cost;
+        if (sortBy === "costDesc") return b.cost - a.cost;
+        if (sortBy === "saleAsc") return computeSale(a).sale - computeSale(b).sale;
+        if (sortBy === "saleDesc") return computeSale(b).sale - computeSale(a).sale;
+        return a.name.localeCompare(b.name, "es");
+      });
+
+      return items;
+    }
+
+    function render() {
+      const grid = document.getElementById("catalogGrid");
+      const products = getFilteredProducts();
+      updateStats(products);
+
+      grid.innerHTML = products.map(product => {
+        const key = productKey(product);
+        const calc = computeSale(product);
+        const ov = config.overrides[key] || {};
+        return `
+          <div class="card product">
+            <div class="image-box">
+              ${product.image ? `<img loading="lazy" src="${product.image}" alt="${product.name}">` : `<div class="no-image">Sin imagen enlazada</div>`}
+            </div>
+            <div class="body">
+              <div class="title">${product.name}</div>
+              <div class="meta">Ref: ${product.refs.join(" / ") || "Sin referencia"}<br>${product.genders.map(g => `<span class="pill">${g}</span>`).join("")}</div>
+
+              <div class="price-row">
+                <div class="mini">
+                  <div class="k">Costo</div>
+                  <div class="v">${formatCOP(product.cost)}</div>
+                </div>
+                <div class="mini">
+                  <div class="k">Venta</div>
+                  <div class="v">${formatCOP(calc.sale)}</div>
+                </div>
+              </div>
+
+              <div class="price-row">
+                <div class="mini">
+                  <div class="k">Ganancia</div>
+                  <div class="v ${calc.gain >= 0 ? "gain-positive" : "gain-negative"}">${formatCOP(calc.gain)}</div>
+                </div>
+                <div class="mini">
+                  <div class="k">Margen usado</div>
+                  <div class="v">${calc.margin}%</div>
+                </div>
+              </div>
+
+              <div class="row2">
+                <input type="number" step="1" placeholder="Margen %" value="${ov.margin ?? ""}" onchange="setOverrideMargin('${key}', this.value)" />
+                <input type="number" step="1000" placeholder="Extra COP" value="${ov.extra ?? ""}" onchange="setOverrideExtra('${key}', this.value)" />
+              </div>
+
+              <div class="desc-box">${escapeHtml(product.description || "")}</div>
+              <div class="product-actions">
+                <button class="btn-secondary" onclick="copyDescription('${key}')">Copiar descripción</button>
+                <button class="btn-primary" onclick="sendWhatsApp('${key}')">Enviar por WhatsApp</button>
+              </div>
+
+              ${showHints ? `<div class="hint">${calc.hasOverride ? "Este producto tiene configuración propia." : "Vacío = usa el margen global."}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setOverrideMargin(key, value) {
+      config.overrides[key] = config.overrides[key] || {};
+      if (value === "") {
+        delete config.overrides[key].margin;
+      } else {
+        config.overrides[key].margin = Number(value);
+      }
+      if (Object.keys(config.overrides[key]).length === 0) delete config.overrides[key];
+      saveConfig();
+      render();
+    }
+
+    function setOverrideExtra(key, value) {
+      config.overrides[key] = config.overrides[key] || {};
+      if (value === "") {
+        delete config.overrides[key].extra;
+      } else {
+        config.overrides[key].extra = Number(value);
+      }
+      if (Object.keys(config.overrides[key]).length === 0) delete config.overrides[key];
+      saveConfig();
+      render();
+    }
+
+    window.setOverrideMargin = setOverrideMargin;
+    window.setOverrideExtra = setOverrideExtra;
+    window.copyDescription = copyDescription;
+    window.sendWhatsApp = sendWhatsApp;
+
+    document.getElementById("applyGlobal").addEventListener("click", () => {
+      config.globalMargin = Number(document.getElementById("globalMargin").value || 0);
+      config.roundTo = Number(document.getElementById("roundTo").value || 0);
+      config.globalExtra = Number(document.getElementById("globalExtra").value || 0);
+      saveConfig();
+      render();
+    });
+
+    document.getElementById("whatsNumber").addEventListener("input", (e) => {
+      localStorage.setItem(WHATSAPP_NUMBER_KEY, (e.target.value || "").replace(/\D/g, ""));
+    });
+
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("genderFilter").addEventListener("change", render);
+    document.getElementById("imageFilter").addEventListener("change", render);
+    document.getElementById("sortBy").addEventListener("change", render);
+
+    document.getElementById("resetAll").addEventListener("click", () => {
+      if (!confirm("¿Seguro que quieres borrar todos los márgenes guardados en este navegador?")) return;
+      config = {
+        globalMargin: 35,
+        roundTo: 5000,
+        globalExtra: 0,
+        overrides: {}
+      };
+      saveConfig();
+      syncControls();
+      render();
+    });
+
+    document.getElementById("showOnlyOverrides").addEventListener("click", () => {
+      showOverridesOnly = true;
+      render();
+    });
+
+    document.getElementById("showAll").addEventListener("click", () => {
+      showOverridesOnly = false;
+      render();
+    });
+
+    document.getElementById("collapseNotes").addEventListener("click", () => {
+      showHints = !showHints;
+      document.getElementById("collapseNotes").textContent = showHints ? "Quitar ayudas" : "Mostrar ayudas";
+      render();
+    });
+
+    document.getElementById("downloadJson").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        config,
+        items: baseProducts.map(p => {
+          const calc = computeSale(p);
+          return {
+            name: p.name,
+            refs: p.refs,
+            genders: p.genders,
+            cost: p.cost,
+            sale: calc.sale,
+            gain: calc.gain,
+            marginApplied: calc.margin,
+            extraApplied: calc.extra,
+            image: p.image || ""
+          };
+        })
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ali-store-configuracion-catalogo.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("exportCsv").addEventListener("click", () => {
+      const rows = [["nombre","referencias","genero","costo","precio_venta","ganancia","margen","extra","imagen","descripcion_chat"]];
+      getFilteredProducts().forEach(p => {
+        const calc = computeSale(p);
+        rows.push([
+          p.name,
+          p.refs.join(" / "),
+          p.genders.join(" / "),
+          p.cost,
+          calc.sale,
+          calc.gain,
+          calc.margin,
+          calc.extra,
+          p.image || "",
+          p.description || ""
+        ]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ali-store-catalogo-precios.csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    syncControls();
+    render();
+  </script>
+</body>
+</html>
